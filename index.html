@@ -1,0 +1,221 @@
+<!DOCTYPE html><html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Elight Movies</title>
+  <style>
+    :root {
+      --bg: #0b0b0f;
+      --card: #15151d;
+      --neon: #9b5cff;
+      --neon2: #00f5ff;
+      --text: #ffffff;
+      --muted: #b3b3b3;
+    }* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', Tahoma, sans-serif;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+}
+
+/* Navbar */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: #0f0f16;
+  padding: 14px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-size: 1.6rem;
+  font-weight: 800;
+  background: linear-gradient(90deg, #b06cff, #000);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+nav a {
+  margin-left: 15px;
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 0.95rem;
+}
+
+nav a:hover {
+  color: var(--neon2);
+}
+
+/* Categories */
+.categories {
+  display: flex;
+  gap: 12px;
+  padding: 20px;
+  overflow-x: auto;
+}
+
+.category {
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #1f1f2e, #15151d);
+  color: var(--text);
+  font-size: 0.85rem;
+  white-space: nowrap;
+  border: 1px solid #26263a;
+  cursor: pointer;
+}
+
+.category:hover {
+  box-shadow: 0 0 10px var(--neon);
+}
+
+/* Grid */
+.grid {
+  padding: 20px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 16px;
+}
+
+.card {
+  position: relative;
+  background: var(--card);
+  border-radius: 14px;
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-6px) scale(1.02);
+  box-shadow: 0 0 18px rgba(155,92,255,0.5);
+}
+
+.card img {
+  width: 100%;
+  height: 240px;
+  object-fit: cover;
+  display: block;
+}
+
+.quality {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: linear-gradient(135deg, #ff3c7b, #9b5cff);
+  padding: 3px 8px;
+  font-size: 0.7rem;
+  border-radius: 6px;
+  font-weight: 600;
+}
+
+.info {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  padding: 12px;
+  background: linear-gradient(180deg, transparent, rgba(0,0,0,0.85));
+}
+
+.info h4 {
+  font-size: 0.9rem;
+  margin-bottom: 4px;
+}
+
+.info p {
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+/* View More */
+.view-more {
+  text-align: center;
+  margin: 30px 0;
+}
+
+.view-more a {
+  color: var(--neon2);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+/* Floating Button */
+.contact-btn {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #00f5ff, #9b5cff);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #000;
+  font-size: 1.4rem;
+  font-weight: bold;
+  box-shadow: 0 0 20px rgba(0,245,255,0.7);
+  cursor: pointer;
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+  .card img {
+    height: 210px;
+  }
+  nav a {
+    display: none;
+  }
+}
+
+  </style>
+</head>
+<body>  <header>
+    <div class="logo">elight movies</div>
+    <nav>
+      <a href="#">Home</a>
+      <a href="#">Movies</a>
+      <a href="#">Series</a>
+    </nav>
+  </header>  <div class="categories">
+    <div class="category">Featured</div>
+    <div class="category">Most Favorite</div>
+    <div class="category">Top IMDb</div>
+    <div class="category">Latest</div>
+  </div>  <section class="grid">
+    <div class="card">
+      <span class="quality">WebRip</span>
+      <img src="https://via.placeholder.com/300x450" alt="Movie">
+      <div class="info">
+        <h4>Movie Title</h4>
+        <p>Action • Thriller • 2025</p>
+      </div>
+    </div><div class="card">
+  <span class="quality">BluRay</span>
+  <img src="https://via.placeholder.com/300x450" alt="Movie">
+  <div class="info">
+    <h4>Another Movie</h4>
+    <p>Drama • Crime</p>
+  </div>
+</div>
+
+<div class="card">
+  <span class="quality">HDTC</span>
+  <img src="https://via.placeholder.com/300x450" alt="Movie">
+  <div class="info">
+    <h4>New Release</h4>
+    <p>Romance • 2025</p>
+  </div>
+</div>
+
+  </section>  <div class="view-more">
+    <a href="#">View More →</a>
+  </div>  <div class="contact-btn">✉</div></body>
+</html>
